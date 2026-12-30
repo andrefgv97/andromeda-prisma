@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Andromeda Prisma</title>
+  <defs>
+    <linearGradient id="left" x1="0" y1="0" x2=".4" y2="1"><stop stop-color="#eef8ff"/><stop offset=".5" stop-color="#79eeff"/><stop offset="1" stop-color="#4194f9"/></linearGradient>
+    <linearGradient id="top" x1=".4" y1="0" x2=".85" y2="1"><stop stop-color="#eccfff"/><stop offset=".55" stop-color="#9764ff"/><stop offset="1" stop-color="#5825ce"/></linearGradient>
+    <linearGradient id="iris" x1=".7" y1="0" x2=".2" y2="1"><stop stop-color="#ffa0ec"/><stop offset="1" stop-color="#9255ff"/></linearGradient>
+    <linearGradient id="ring" x1="0" y1=".5" x2="1" y2=".5"><stop stop-color="#57edff"/><stop offset=".45" stop-color="#fcfbff"/><stop offset="1" stop-color="#ffaff5"/></linearGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="61" fill="#130e34" stroke="#473a8d" stroke-width="4"/>
+  <path d="M40 191 125 38 128 134Z" fill="url(#left)"/>
+  <path d="M128 134 125 38 218 190Z" fill="url(#top)"/>
+  <path d="M40 191 128 134 218 190 116 220Z" fill="url(#iris)"/>
+  <path d="M40 191 128 134 116 220Z" fill="#5433de"/>
+  <path d="M125 38 128 134 218 190M40 191 128 134 116 220" fill="none" stroke="#f3f7ff" stroke-opacity=".63" stroke-width="2"/>
+  <path d="M83 119C-58 209 117 186 198 123 239 95 236 70 183 79" fill="none" stroke="#170e40" stroke-width="14" stroke-linecap="round"/>
+  <path d="M83 119C-58 209 117 186 198 123 239 95 236 70 183 79" fill="none" stroke="url(#ring)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M184 54Q186 77 206 78 186 81 184 102 181 81 161 78 181 75 184 54Z" fill="#fff8df"/>
+  <circle cx="57" cy="99" r="4.5" fill="#a5edff"/>
+</svg>

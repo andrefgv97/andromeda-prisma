@@ -1,0 +1,16 @@
+{
+  "models/face_landmarker.task": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",
+  "models/hand_landmarker.task": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+  "models/pose_landmarker_lite.task": "59929e1d1ee95287735ddd833b19cf4ac46d29bc7afddbbf6753c459690d574a",
+  "mp/LICENSE": "8707eef0533987efc5b155d64761eeb6e20793f50b9bd1a68dad1cf4719d0ed8",
+  "mp/NOTICE": "44210917e6f97ec62d50fdf5910325779fa61b3007cbeaf688476ebeffd043db",
+  "mp/vision_bundle.mjs": "841243fae6e875aabc14ee1578edb8ca3eb718aaa2914685dedb9ad198a5e43e",
+  "mp/wasm/vision_wasm_module_internal.js": "359a23ccd39f2f4184bc5938d5788c859eff7f0760c36dc29b5facc3522210c8",
+  "mp/wasm/vision_wasm_module_internal.wasm": "9551169cf8ba633aef26ce709ec4fc9084540b119706440f66ce8f967418cf1a",
+  "three/LICENSE": "8b378ebe60e2fe500158cb0ac71cb5e8b7d92953c2abcc63a0eb90499653b5bc",
+  "three/build/three.core.js": "d1b39908842386771ba74ea324af1e0e9778f9c3667a95fb2e4bef07038519a7",
+  "three/build/three.module.js": "39285d39d35cc2200d6f702a4ecdd72289ee905fdc47efee823b3b254221e25d",
+  "three/examples/jsm/loaders/GLTFLoader.js": "40a1f1fbaf14177466261f90958de73a285db4cdd1fad047c6efc2951d42e0b7",
+  "three/examples/jsm/utils/BufferGeometryUtils.js": "aface25a146c3dadd326356bc2a60186864d3346bb4241effb7b547bc3c22e6c",
+  "three/examples/jsm/utils/SkeletonUtils.js": "9e53f7de94e1a632b88113536c1c404e243dac973bad2e8e6d514ff49b569e65"
+}

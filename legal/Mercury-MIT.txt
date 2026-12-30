@@ -1,5 +1,5 @@
 Mercury para escritorio · Alchemia Arcana
-Adaptaciones del puente MCP y del sistema de borradores. Código propio bajo MIT.
+Adaptaciones del puente MCP, del sistema de borradores y del Espejo. Código propio bajo MIT.
 El nombre y el isotipo de Mercury no forman parte de esta licencia.
 
 MIT License

@@ -79,6 +79,8 @@ def primitive(name, shape, size=2, depth=None, segments=32, tube=None, smooth=No
     mesh = bpy.data.meshes.new(name)
     bm = bmesh.new()
     try:
+        # The BMesh operators fill only an existing loop layer, even with calc_uvs=True.
+        bm.loops.layers.uv.verify()
         if shape == "cube":
             bmesh.ops.create_cube(bm, size=size, calc_uvs=True)
         elif shape == "plane":

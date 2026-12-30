@@ -3,10 +3,13 @@
 """Build the Prisma edition from a pinned Blender source tree. Never modifies a user's checkout."""
 
 import argparse
+import hashlib
+import json
 import os
 import platform
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -71,14 +74,32 @@ def prepare(work, deps):
 
 
 def install_template(folder):
+    """Refresh an owned installation only if its previous files remain unchanged."""
+    sys.path.insert(0, str(ROOT))
+    from tools.package import assets
+
     target = folder / TEMPLATE
+    registry = target / ".prisma-install"
+    files = assets()
+    old = {}
     if target.exists():
-        raise SystemExit(f"Ya existe {target}. Elige una nueva carpeta de salida.")
-    shutil.copytree(
-        ROOT / TEMPLATE, target, ignore=shutil.ignore_patterns("__pycache__", "*.pyc", "*.blend1")
-    )
-    shutil.copy2(ROOT / "LICENSE", target / "COPYING")
-    shutil.copytree(ROOT / "legal", target / "legal")
+        if not registry.is_file() or registry.is_symlink() or target.is_symlink():
+            raise SystemExit(f"Elige un destino nuevo. Ya existe {target}.")
+        old = json.loads(registry.read_text("utf8"))
+    new = {}
+    for name, source in files.items():
+        path = target / name
+        if path.is_symlink() or not path.resolve().is_relative_to(target.resolve()):
+            raise SystemExit("Enlace no admitido en la instalación de Prisma.")
+        wanted = hashlib.sha256(source.read_bytes()).hexdigest()
+        if path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() not in {wanted, old.get(name)}:
+            raise SystemExit("Conserva tus cambios locales antes de volver a instalar " + name)
+        new[name] = wanted
+    for name, source in files.items():
+        path = target / name
+        path.parent.mkdir(exist_ok=True, parents=True)
+        shutil.copy2(source, path)
+    registry.write_text(json.dumps(new, indent=2, sort_keys=True) + "\n", "utf8")
     return target
 
 
@@ -99,6 +120,8 @@ def main():
     source = prepare(work, not opts.offline)
     if opts.prepare_only:
         return
+    if not opts.offline:
+        run(sys.executable, ROOT / "tools/prepare_stage.py", cwd=ROOT)
     out = work / "install"
     build = work / "build"
     run(
@@ -123,6 +146,14 @@ def main():
         base = out / "Blender.app/Contents/Resources"
     dest = base / ".".join(VERSION.split(".")[:2])
     print(install_template(dest))
+    if platform.system() == "Linux":
+        launcher = out / "Prisma"
+        shutil.copy2(ROOT / "Prisma.command", launcher)
+        launcher.chmod(0o755)
+    elif platform.system() == "Windows":
+        launcher = out / "Prisma.cmd"
+        launcher.write_bytes((ROOT / "Prisma.cmd").read_text("utf8").replace("\n", "\r\n").encode("utf8"))
+    shutil.copy2(ROOT / TEMPLATE / "art/prisma.svg", out / "prisma.svg")
 
 
 if __name__ == "__main__":

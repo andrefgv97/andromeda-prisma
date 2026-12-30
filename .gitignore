@@ -11,3 +11,8 @@ dist/
 cache/
 node_modules/
 tmp/
+
+# Verified build inputs and local recordings
+**/stage/vendor/
+*.prisma.json
+*.webm

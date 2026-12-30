@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Actuación · Andromeda Prisma</title>
+    <link rel="icon" href="prisma.svg" />
+    <link rel="stylesheet" href="stage.css" />
+    <link rel="preload" as="font" href="manrope.woff2" crossorigin />
+    <script type="module" src="studio.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand"><img src="prisma.svg" width="36" height="36" alt="" /><span>Prisma</span></div>
+      <h1>Actuación</h1>
+      <div class="end"></div>
+      <span class="local"><i data-i="lock"></i><span>Procesamiento local</span></span>
+      <button class="ghost" id="help"><i data-i="help"></i>Guía</button>
+    </header>
+    <main>
+      <section class="workspace" aria-label="Vista previa y reproducción">
+        <div id="view">
+          <canvas id="actor" aria-label="Vista 3D de Lira. Arrastra para girar."></canvas>
+          <div id="loading"><i data-i="spark"></i><span>Preparando a Lira…</span></div>
+          <div class="viewTop">
+            <div id="tag" class="glass">
+              <span id="dot"></span><span id="actorName">Lira</span><span id="mode">Demo</span>
+            </div>
+            <div class="glass toolbar">
+              <button id="orient" type="button" title="Centrar modelo" aria-label="Centrar modelo">
+                <i data-i="center"></i>
+              </button>
+              <button id="expand" title="Ampliar vista" aria-label="Ampliar vista">
+                <i data-i="expand"></i>
+              </button>
+            </div>
+          </div>
+          <div id="pip" hidden>
+            <video id="source" muted playsinline></video>
+            <button
+              id="mirror"
+              class="glass"
+              title="Reflejar las dos vistas"
+              aria-label="Reflejar las dos vistas"
+              aria-pressed="false"
+            >
+              <i data-i="mirror"></i>
+            </button>
+          </div>
+          <div class="viewBottom">
+            <div class="frame glass" role="group" aria-label="Encuadre">
+              <button data-shot="face" aria-pressed="false">Rostro</button>
+              <button data-shot="medium" aria-pressed="true">Medio</button>
+              <button data-shot="full" aria-pressed="false">Entero</button>
+            </div>
+            <div class="end"></div>
+            <span id="fps" class="glass" hidden></span>
+          </div>
+          <div class="drop" hidden><i data-i="upload"></i>Suelta tu vídeo aquí</div>
+          <div id="message" role="status" hidden></div>
+        </div>
+        <div class="timeline">
+          <div class="takeLine">
+            <i data-i="wave"></i><strong id="takeName">Saludo orbital</strong>
+            <span class="meta" id="stats"></span>
+            <div class="end"></div>
+            <button id="demo" class="tiny" hidden><i data-i="spark"></i>Demo</button>
+            <button id="discard" title="Descartar toma" aria-label="Descartar toma" class="tiny" hidden>
+              <i data-i="trash"></i>
+            </button>
+          </div>
+          <div class="player" id="playback">
+            <button
+              id="play"
+              class="circle"
+              title="Reproducir o pausar · Espacio"
+              aria-label="Reproducir o pausar"
+            >
+              <i data-i="play"></i>
+            </button>
+            <div id="seek">
+              <canvas id="track"></canvas>
+              <input id="time" type="range" min="0" max="6" step="0.001" value="0" aria-label="Tiempo" />
+            </div>
+            <div class="digits">
+              <span id="at">00:00</span><span class="dim"> / </span><span id="duration">00:06</span>
+            </div>
+            <button id="loop" aria-pressed="true" aria-label="Repetir" title="Repetir" class="tiny">
+              <i data-i="loop"></i>
+            </button>
+          </div>
+          <div id="busy" hidden>
+            <span id="job"></span><progress id="progress" max="1"></progress>
+            <button class="ghost" id="cancel">Cancelar</button>
+          </div>
+          <div id="rolling" hidden>
+            <button class="primary" id="record"><i data-i="record"></i>Grabar toma</button>
+            <span class="digits" id="elapsed">00:00 / 02:00</span>
+            <div class="end"></div>
+            <button class="ghost" id="off" title="Cerrar cámara"><i data-i="cameraOff"></i>Cerrar</button>
+          </div>
+        </div>
+      </section>
+      <aside>
+        <section id="input">
+          <h2>Entrada</h2>
+          <button id="camera" class="primary large"><i data-i="camera"></i>Activar cámara</button>
+          <input id="file" type="file" accept="video/*,.mov,.m4v,.webm,.mp4" hidden />
+          <button id="upload" class="secondary large"><i data-i="upload"></i>Abrir vídeo</button>
+          <p id="hint">O arrastra un vídeo y elige un fragmento.</p>
+          <select aria-label="Cámara" id="devices" hidden></select>
+        </section>
+        <section class="tracking">
+          <div class="line">
+            <h2>Seguimiento</h2>
+            <span class="end"></span>
+            <button class="tiny" id="defaults" aria-label="Restablecer ajustes" title="Restablecer ajustes">
+              <i data-i="reset"></i>
+            </button>
+          </div>
+          <div id="targets" role="group" aria-label="Partes del cuerpo">
+            <button aria-pressed="true" data-engine="face"><i data-i="face"></i>Cara</button>
+            <button aria-pressed="true" data-engine="body"><i data-i="body"></i>Cuerpo</button>
+            <button aria-pressed="true" data-engine="hands"><i data-i="hand"></i>Manos</button>
+          </div>
+          <div class="control">
+            <label for="smooth">Suavizado</label><output for="smooth" id="smoothText">45 %</output>
+            <input type="range" id="smooth" min="0" max="100" value="45" />
+          </div>
+          <div class="control">
+            <label for="gain">Expresión</label><output for="gain" id="gainText">100 %</output>
+            <input type="range" id="gain" min="0" max="200" value="100" />
+          </div>
+          <button id="neutral" class="secondary" hidden>
+            <i data-i="target"></i>Calibrar rostro en reposo
+          </button>
+          <label for="quality" id="qualityOption" hidden
+            ><input type="checkbox" id="quality" />Refinar a 24 fps al detener</label
+          >
+          <label for="saveVideo" id="saveOption" hidden
+            ><input type="checkbox" id="saveVideo" />Guardar también el vídeo sin audio</label
+          >
+        </section>
+        <section id="output">
+          <h2>Toma</h2>
+          <p id="connection" hidden></p>
+          <button class="primary large" id="send" hidden><i data-i="send"></i>Enviar a Blender</button>
+          <button class="secondary large" id="export">
+            <i data-i="download"></i>Exportar toma<i data-i="chevron"></i>
+          </button>
+          <p id="privacy"><i data-i="shield"></i>Tu vídeo se queda en este equipo.</p>
+        </section>
+      </aside>
+    </main>
+    <dialog id="guidance">
+      <form method="dialog">
+        <h2>Tu primera actuación</h2>
+        <button aria-label="Cerrar" class="tiny"><i data-i="close"></i></button>
+      </form>
+      <ol>
+        <li>
+          <b>Elige una entrada.</b> Abre un vídeo local o activa la cámara. Usa buena luz y encuadra a una
+          sola persona. Para los gestos de manos, procura que también se vean los codos.
+        </li>
+        <li>
+          <b>Ensaya con Lira.</b> Elige las partes que quieres seguir antes de grabar. Mira al frente y pulsa
+          «Calibrar rostro en reposo». Arrastra sobre el personaje para girarlo.
+        </li>
+        <li>
+          <b>Graba y revisa.</b> Pulsa «Grabar toma» y después «Detener». En un vídeo puedes elegir el
+          principio y el final del fragmento. Puedes pausar el resultado con Espacio y recorrer la barra de
+          movimiento.
+        </li>
+        <li>
+          <b>Anima tu personaje.</b> Envía la toma a Blender o guarda los gestos como JSON. En Prisma abre
+          Actuación, elige Lira o selecciona un personaje compatible y crea una toma.
+        </li>
+      </ol>
+      <p>
+        Máximo 120 segundos por toma. Las poses son estimaciones de una sola cámara. Los movimientos ocultos
+        pueden perderse. Se procesa la imagen en esta pestaña y se comparte solo el movimiento con Prisma. El
+        micrófono está desactivado. Si marcas «Refinar», el visor mantiene el vídeo en memoria para analizarlo
+        al terminar y libera la copia al acabar. Solo se descarga el vídeo original si lo eliges.
+      </p>
+    </dialog>
+    <dialog id="formats">
+      <form method="dialog">
+        <h2>Exportar toma</h2>
+        <button aria-label="Cerrar" class="tiny"><i data-i="close"></i></button>
+      </form>
+      <button data-file="json">
+        <i data-i="prism"></i><span><b>Prisma · JSON</b>Gestos de cara, cuerpo y manos</span
+        ><i data-i="download"></i>
+      </button>
+      <button data-file="csv">
+        <i data-i="face"></i><span><b>Live Link Face · CSV</b>Expresiones y cabeza a 60 fps</span
+        ><i data-i="download"></i>
+      </button>
+      <button data-file="film">
+        <i data-i="film"></i><span><b>Vídeo de Lira</b>Solo el modelo 3D, sin audio</span
+        ><i data-i="download"></i>
+      </button>
+      <p>Los gestos también pueden ser personales. Comparte las tomas solo con quien quieras.</p>
+    </dialog>
+    <dialog id="segment" aria-labelledby="segmentTitle">
+      <form method="dialog">
+        <h2 id="segmentTitle">Elige tu fragmento</h2>
+        <button value="cancel" class="tiny" aria-label="Cerrar"><i data-i="close"></i></button>
+      </form>
+      <video
+        id="preview"
+        muted
+        controls
+        playsinline
+        disablepictureinpicture
+        disableremoteplayback
+        controlslist="nodownload noremoteplayback"
+      ></video>
+      <div class="trimBand" aria-hidden="true"><div id="span"></div></div>
+      <div class="marks">
+        <div>
+          <label for="markIn">Inicio en segundos</label>
+          <input id="markIn" type="number" min="0" step="0.001" inputmode="decimal" />
+          <button id="startHere" class="ghost">Desde aquí</button>
+        </div>
+        <div>
+          <label for="markOut">Fin en segundos</label>
+          <input id="markOut" type="number" min="0" step="0.001" inputmode="decimal" />
+          <button id="endHere" class="ghost">Hasta aquí</button>
+        </div>
+      </div>
+      <p id="selection" role="status"></p>
+      <form method="dialog" class="segmentActions">
+        <button value="cancel" class="secondary">Cancelar</button>
+        <button value="use" id="useSegment" class="primary">Analizar fragmento</button>
+      </form>
+    </dialog>
+    <dialog id="confirm">
+      <form method="dialog"><h2 id="question">¿Descartar la toma?</h2></form>
+      <p id="detail"></p>
+      <form method="dialog">
+        <button value="no" class="secondary">Cancelar</button
+        ><button value="yes" class="primary">Continuar</button>
+      </form>
+    </dialog>
+  </body>
+</html>

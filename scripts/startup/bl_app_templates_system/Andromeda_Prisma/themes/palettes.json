@@ -1,0 +1,170 @@
+{
+  "cosmico": {
+    "name": {
+      "es": "Andromeda cósmico",
+      "en": "Andromeda Cosmic"
+    },
+    "kde": "AndromedaCosmico",
+    "window": "#1a1543",
+    "view": "#110e2e",
+    "surface": "#221b56",
+    "header": "#241c5a",
+    "button": "#2d2570",
+    "hover": "#382e86",
+    "accent": "#8b5cf6",
+    "highlight": "#22d3ee",
+    "selection": "#7a4ff0",
+    "selected": "#ffffff",
+    "text": "#e8e6ff",
+    "muted": "#a29fbf",
+    "good": "#34d399",
+    "alert": "#fb7185"
+  },
+  "mercury": {
+    "name": {
+      "es": "Mercury oscuro",
+      "en": "Mercury Dark"
+    },
+    "kde": "AndromedaMercury",
+    "window": "#15161a",
+    "view": "#0e0f12",
+    "surface": "#1c1d22",
+    "header": "#1a1b20",
+    "button": "#222329",
+    "hover": "#2a2b31",
+    "accent": "#d9b46a",
+    "highlight": "#d9b46a",
+    "selection": "#665431",
+    "selected": "#fff8e6",
+    "text": "#ede6d6",
+    "muted": "#a49f96",
+    "good": "#8fc79a",
+    "alert": "#f47362"
+  },
+  "mercuryclaro": {
+    "name": {
+      "es": "Mercury claro",
+      "en": "Mercury Light"
+    },
+    "kde": "AndromedaMercuryClaro",
+    "window": "#f8f4ea",
+    "view": "#fdfaf4",
+    "surface": "#eee7d8",
+    "header": "#f3ecde",
+    "button": "#efe7d7",
+    "hover": "#e6dcc7",
+    "accent": "#8e6a1e",
+    "highlight": "#b08a3c",
+    "selection": "#c39a45",
+    "selected": "#19150f",
+    "text": "#19150f",
+    "muted": "#656159",
+    "good": "#2e6a3a",
+    "alert": "#a3291d"
+  },
+  "consola": {
+    "name": {
+      "es": "Consola luminosa",
+      "en": "Glowing Console"
+    },
+    "kde": "AndromedaConsola",
+    "window": "#0c170c",
+    "view": "#081008",
+    "surface": "#0f1e10",
+    "header": "#13260f",
+    "button": "#15280f",
+    "hover": "#1a3113",
+    "accent": "#a3e635",
+    "highlight": "#a3e635",
+    "selection": "#a3e635",
+    "selected": "#0a1a04",
+    "text": "#ebffe0",
+    "muted": "#9fb098",
+    "good": "#4ade80",
+    "alert": "#ff8095"
+  },
+  "cristal": {
+    "name": {
+      "es": "Cristal brillante",
+      "en": "Bright Crystal"
+    },
+    "kde": "AndromedaCristal",
+    "window": "#e8f3fc",
+    "view": "#f8fcff",
+    "surface": "#d2e5f5",
+    "header": "#d3e8f8",
+    "button": "#eef7fe",
+    "hover": "#d5e8f7",
+    "accent": "#0b86c9",
+    "highlight": "#0b86c9",
+    "selection": "#8fd3f8",
+    "selected": "#062038",
+    "text": "#0a2540",
+    "muted": "#556b80",
+    "good": "#0f7038",
+    "alert": "#b3202a"
+  },
+  "metal": {
+    "name": {
+      "es": "Metal y tela",
+      "en": "Metal & Fabric"
+    },
+    "kde": "AndromedaMetal",
+    "window": "#dcdedf",
+    "view": "#f1f1ef",
+    "surface": "#cfd2d4",
+    "header": "#c6cacf",
+    "button": "#e6e8eb",
+    "hover": "#d3d7db",
+    "accent": "#d86a0c",
+    "highlight": "#d86a0c",
+    "selection": "#ffa347",
+    "selected": "#1f1002",
+    "text": "#1b1e22",
+    "muted": "#5d5f62",
+    "good": "#23652a",
+    "alert": "#a8231a"
+  },
+  "lino": {
+    "name": {
+      "es": "Lino y cuero",
+      "en": "Linen & Leather"
+    },
+    "kde": "AndromedaLino",
+    "window": "#472b1d",
+    "view": "#342014",
+    "surface": "#40261a",
+    "header": "#50311f",
+    "button": "#50311f",
+    "hover": "#5a3825",
+    "accent": "#6a9be6",
+    "highlight": "#6a9be6",
+    "selection": "#2f6cc4",
+    "selected": "#ffffff",
+    "text": "#f2ebe0",
+    "muted": "#b8aa9e",
+    "good": "#9be08a",
+    "alert": "#f08a78"
+  },
+  "papel": {
+    "name": {
+      "es": "Cuero y papel",
+      "en": "Leather & Paper"
+    },
+    "kde": "AndromedaPapel",
+    "window": "#f3ead6",
+    "view": "#fcf8ec",
+    "surface": "#e8dcc2",
+    "header": "#e2cfa9",
+    "button": "#faf4e4",
+    "hover": "#eee2c9",
+    "accent": "#2b4fb0",
+    "highlight": "#2b4fb0",
+    "selection": "#ffdf5e",
+    "selected": "#2a1d12",
+    "text": "#2a1d12",
+    "muted": "#6e6355",
+    "good": "#2f6627",
+    "alert": "#a81f16"
+  }
+}

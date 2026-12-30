@@ -10,7 +10,9 @@ import net from "node:net";
 import os from "node:os";
 import path from "node:path";
 
-const HOGAR = process.env.PRISMA_HOME || path.join(os.homedir(), ".andromeda-prisma");
+const HOGAR = process.argv[2] === "--home" && path.isAbsolute(process.argv[3] || "")
+  ? process.argv[3]
+  : process.env.PRISMA_HOME || path.join(os.homedir(), ".andromeda-prisma");
 const ARCHIVO_LLAVE = path.join(HOGAR, "mcp", "llave.json");
 const VERSIONES = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"];
 const REINTENTO_MS = 3000;

@@ -1,27 +1,55 @@
 # Andromeda Prisma
 
-Edición independiente de [Blender 5.3.1](https://projects.blender.org/blender/blender/src/tag/v5.3.1) para crear en 3D con agentes de IA. El agente lee una escena y entrega una propuesta. Tú decides si quieres una toma nueva dentro del mismo proyecto.
+Edición independiente de [Blender 5.3.1](https://projects.blender.org/blender/blender/src/tag/v5.3.1) para trabajar con agentes, actuar frente a la cámara y llevar la animación a Andromeda Engine. **Prisma 0.1.0** está en desarrollo. Conserva tus originales y guarda las tomas que quieras mantener en un archivo `.blend`.
 
-## Motor y conexión
+![Lira en el visor de Actuación de Prisma](docs/media/actuacion.webp)
 
-La escena original se mantiene aparte. Cada propuesta lleva una revisión de partida. Prisma comprueba tipos, límites, referencias y cambios de la escena antes de crear la copia. Un recibo permite consultar si sigue pendiente, se aceptó, se descartó o se retiró.
+## Prueba el primer saludo
 
-- El [parche nativo](native/prisma.patch) incorpora la auditoría de topología a la API de mallas de Blender, identifica la edición y carga la plantilla al iniciar la interfaz.
-- El [motor](scripts/startup/bl_app_templates_system/Andromeda_Prisma) funciona también sobre la versión oficial con una implementación equivalente de la auditoría en NumPy.
-- El [puente MCP](scripts/startup/bl_app_templates_system/Andromeda_Prisma/bridge) adapta la conexión de Mercury. Solo se comunica con la sesión de Prisma de esta computadora.
-- La interfaz MCP permite leer, inspeccionar y proponer. Aprobar, guardar y publicar quedan fuera de las herramientas del agente.
+1. Abre Prisma. En la Vista 3D pulsa **N** si la barra lateral está cerrada y elige **Prisma → Actuación → Abrir visor local**.
+2. Pulsa **Espacio** en el navegador para ver a Lira. El ejemplo ya incluye un saludo, una sonrisa y un guiño. Puedes probarlo con la cámara apagada.
+3. Pulsa **Enviar a Blender** y vuelve a Prisma. Elige **Lira → Crear toma → Reproducir**. Las curvas de animación quedan disponibles para editar.
+4. En **Engine** elige el `project.godot` de tu juego, escribe un nombre nuevo y pulsa **Enviar a Engine**. Encontrarás el modelo animado en `res://prisma/`.
 
-## Desarrollo
+## Cómo abrir Prisma
 
-Se necesita Blender 5.3.1 para las pruebas de integración. Las pruebas del formato usan Python 3.11 o posterior y pytest.
+| Formato | Primer inicio |
+| --- | --- |
+| Linux x64, edición nativa | Extrae el archivo `.tar.xz` y ejecuta `./Prisma` en su carpeta. Incluye el motor compilado con el parche de Prisma. |
+| Windows x64, edición con Blender incluido | Extrae el ZIP completo a una ruta corta y abre `Prisma.cmd`. Usa Blender 5.3.1 oficial y la plantilla de Prisma. |
+| Portable sobre Blender 5.3.1 | Descomprime el ZIP y abre `Prisma.command` en Linux o macOS, o `Prisma.cmd` en Windows. También puedes indicar el ejecutable con `python3 prisma.py --blender /ruta/a/blender`. |
+| Plantilla o extensión | [Elige una de las dos](docs/instalacion.md) para trabajar desde tu instalación de Blender. |
+
+Los lanzadores usan un perfil separado. El saludo, el Planetario, las recetas y el visor de los paquetes completos funcionan sin cuenta ni modelo de lenguaje. Las descargas de las dependencias del visor solo hacen falta si preparas el proyecto desde el código.
+
+### Desde el repositorio
+
+Necesitas Python 3.11 o posterior y Blender 5.3.1. Si el ejecutable está en tu `PATH`, puedes omitir `--blender`.
 
 ```sh
-python3 -m pytest -q
-blender -b --factory-startup --disable-autoexec -noaudio --python-exit-code 17 --python tests/blender_engine.py
+git clone https://github.com/andrefgv97/andromeda-prisma.git
+cd andromeda-prisma
+python3 tools/prepare_stage.py
+python3 prisma.py --blender /ruta/a/blender --check
+python3 prisma.py --blender /ruta/a/blender
 ```
 
-El árbol de Blender se reconstruye desde el commit de [native/VERSION](native/VERSION). La utilidad [native/build.py](native/build.py) verifica la revisión, aplica el parche y obtiene las bibliotecas de Blender de la plataforma local. Usa un directorio de compilación separado y requiere Git LFS, CMake, Ninja y los [requisitos de Blender](https://developer.blender.org/docs/handbook/building_blender/).
+En Windows puedes ejecutar los mismos scripts con `py -3`. El [preparador](https://github.com/andrefgv97/andromeda-prisma/blob/main/tools/prepare_stage.py) verifica los archivos de Three.js, MediaPipe y sus tres modelos de seguimiento por SHA-256.
 
-## Licencias
+## Qué hay en el estudio
 
-Proyecto bajo [GNU GPL v3](LICENSE). Se conservan los avisos de los archivos de Blender y las licencias de los componentes de terceros. Los archivos adaptados del puente y los borradores de Mercury para escritorio mantienen el [aviso MIT](legal/Mercury-MIT.txt). Los esquemas de Andromeda Linux se distribuyen bajo [Apache 2.0](legal/Andromeda-Linux-Apache-2.0.txt). Blender es una marca de Blender Foundation. Prisma es un proyecto independiente.
+![El Planetario en la interfaz de Prisma con la paleta Andromeda cósmico](docs/media/prisma.webp)
+
+- **[Cabina](docs/agentes.md)**. Conecta Mercury, Codex u otro cliente MCP, o usa un servidor de IA local. Revisa cada propuesta antes de crear una toma. También hay ocho recetas y una auditoría de malla para probar el flujo sin instalar un agente.
+- **[Actuación](docs/actuacion.md)**. Graba con la cámara, elige un fragmento de vídeo o importa un CSV del Espejo de Mercury. Prueba el movimiento en Lira o en una copia de un personaje compatible.
+- **Tomas**. Pasa de una escena a otra, crea una escena vacía o recupera el Planetario. Cada toma es una escena de Blender dentro del mismo proyecto.
+- **[Engine](docs/engine.md)**. Envía GLB con mallas, materiales y animación a un proyecto local. El complemento del motor añade una selección a la escena y permite devolverla a Prisma.
+- **[Ajustes](docs/instalacion.md#apariencia)**. Elige entre ocho paletas de Andromeda Linux y cambia el idioma del panel.
+
+La conexión MCP y la cámara empiezan desactivadas. El visor analiza las imágenes en el navegador y envía datos de movimiento a la sesión local cuando lo indicas. Un cliente MCP o un modelo configurado por ti puede tener sus propias políticas de datos. Revisa los nombres, texturas y movimientos antes de compartir un archivo.
+
+## Desarrollo y licencias
+
+Consulta la [guía de compilación y pruebas](docs/compilar.md). El [parche nativo](https://github.com/andrefgv97/andromeda-prisma/blob/main/native/prisma.patch) incorpora `Mesh.prisma_audit()`, identifica la edición y activa la plantilla al iniciar la interfaz. En el ejecutable oficial, Prisma calcula los mismos indicadores con NumPy.
+
+El proyecto se distribuye bajo [GNU GPL v3](LICENSE). Las adaptaciones de Mercury conservan el [aviso MIT](legal/Mercury-MIT.txt) de Andre García (Andromeda Phantom). Consulta los [créditos y licencias](legal/NOTICE.md) de Blender, Andromeda Linux y los componentes del visor. Blender es una marca de Blender Foundation.
