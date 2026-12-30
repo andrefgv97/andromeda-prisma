@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.blend[0-9]*
+.DS_Store
+.env*
+.venv/
+.ruff_cache/
+.pytest_cache/
+build/
+dist/
+cache/
+node_modules/
+tmp/
